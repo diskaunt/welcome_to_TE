@@ -16,6 +16,7 @@ async function fetchBallonAmount(id: BallonI['id']): Promise<number> {
 	return new Promise(resolve => setTimeout(() => resolve(RANDOM_AMOUNT), RANDOM_TIMEOUT));
 }
 
+
 // данные о шариках
 const BALLONS: { [key: string]: BallonI } = {
 	red: {
@@ -45,3 +46,12 @@ const BALLONS: { [key: string]: BallonI } = {
 };
 
 // Ваш код здесь
+
+const getPublicBallonsAmount = async () => {
+	// Создаем массив публичных шариков
+	const publicBallonsArr = Object.values(BALLONS).filter((ballon) => ballon.isPublic);
+	// Получаем количество шириков каждого из подходящих цветов
+	const amounts = await Promise.all(publicBallonsArr.map((ballon) => fetchBallonAmount(ballon.id)));
+	// С помощью reduce суммируем количество всех шариков
+	return amounts.reduce((acc, curr) => acc + curr, 0);
+}

@@ -1,7 +1,8 @@
 import { Fragment, memo } from 'react';
 
 const MainComponent = () => {
-    const makeLog = () => console.log('hi from MainComponent'); // function to make logs from MainComponent
+	// useCallback для того чтобы функция не создавалась заново при каждом рендере, также стоит отметить что в useCallback нужно передлать пустой массив зависимостей для того чтобы функция не создавалась заново при каждом рендере
+    const makeLog = useCallback(() => console.log("hi from MainComponent"), []);  // function to make logs from MainComponent
 
     return (
         <Fragment>
