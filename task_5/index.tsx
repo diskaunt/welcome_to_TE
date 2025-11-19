@@ -23,16 +23,14 @@ const ComponentOne = () => {
 };
 
 const preload = (data) => {
-  void getItem(id)
-}
+  void getItem(id);
+};
 
-// Не уверен что верно понял суть задания, но если сделать одинаковый ключ, то данные для второй компоненты будут выводиться моментально после того как она уже была загружена
+// Посколько данные одинаковые, то если сделать одинаковый ключ, данные для второй компоненты будут выводиться моментально после того как первая уже была загружена.
 const ComponentTwo = () => {
-  const { data } = useSWR('custom_key', () =>
-    fetchOnePost({ delayMS: 2000 })
-  );
+  const { data } = useSWR('custom_key', () => fetchOnePost({ delayMS: 2000 }));
   //...some logic
-	preload(data)
+  preload(data);
 
   return data ? (
     <div className={styles.card}>
@@ -53,7 +51,7 @@ export default function Home() {
       <div className={styles.description}>
         <ComponentOne />
         {showComponentTwo ? (
-            <ComponentTwo />
+          <ComponentTwo />
         ) : (
           <button
             className={styles.btn}
